@@ -1,0 +1,303 @@
+/* =====================================================
+   RESET & BASE STYLES
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: #696969;
+}
+
+/* =====================================================
+   COLOR VARIABLES
+   ===================================================== */
+:root {
+    --navy: #1A3C5E;
+    --teal: #2E86AB;
+    --white: #F5F5F5;
+}
+
+/* =====================================================
+   PAGE CONTAINER
+   ===================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+main {
+    background-color: #FFFFFF;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+header {
+    color: var(--white);
+    background-color: var(--navy);
+    height: 60px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+h1 {
+    font-size: 16px;
+    padding-top: 5px;
+    padding-left: 10px;
+    color: var(--white);
+}
+
+/* =====================================================
+   SEARCH BAR
+   ===================================================== */
+.search-bar {
+    width: 90%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin: 10px auto;
+}
+
+#search-input {
+    background: var(--white);
+    color: var(--navy);
+    padding: 10px 25px;
+    border-radius: 18px;
+    flex: 0.75;
+    margin-right: 16px;
+    font-size: 18px;
+}
+
+#search-btn {
+    border: 0;
+    outline: 0;
+    color: var(--white);
+    font-size: 16px;
+    background-color: var(--teal);
+    border-radius: 18px;
+    height: 40px;
+    width: 100px;
+    flex: 0.25;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#search-btn:hover {
+    background-color: #1F627E;
+}
+
+/* =====================================================
+   SEARCH HISTORY
+   Buttons are generated dynamically by renderSearchHistory() in script.js
+   ===================================================== */
+#search-history {
+    width: 90%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 10px auto;
+}
+
+.history-btn {
+    border: 1px solid var(--navy);
+    background-color: var(--white);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.history-btn:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+/* =====================================================
+   ERROR MESSAGE
+   Hidden by default; shown by showError() in script.js
+   ===================================================== */
+#error-message {
+    display: none;
+    color: red;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* =====================================================
+   HERO CARD — current weather display
+   ===================================================== */
+.display-card {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    background-color: var(--teal);
+    color: var(--white);
+    margin: 10px auto 20px;
+    border-radius: 20px;
+    padding: 40px 35px;
+    text-align: center;
+}
+
+/* Unit toggle button sits at the top of the hero card */
+#unit-toggle {
+    border: 0;
+    outline: 0;
+    margin-left: 20px;
+    color: var(--teal);
+    font-size: 16px;
+    background-color: var(--white);
+    border-radius: 18px;
+    height: 40px;
+    width: 120px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#unit-toggle:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+/* Loading message, shown inside the hero card while a fetch is in progress */
+#loading-message {
+    display: none;
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Hero weather icon — line-height: 1 keeps the emoji vertically centered
+   alongside the surrounding text */
+#hero-icon {
+    font-size: 60px;
+    margin-bottom: 2px;
+    display: inline-block;
+    animation: spin 4s linear;
+}
+
+#city-name {
+    font-size: 16px;
+    color: var(--white);
+}
+
+#city-temperature {
+    font-size: 48px;
+    color: var(--white);
+}
+
+#description {
+    font-size: 12px;
+    color: var(--white);
+}
+
+/* =====================================================
+   STATS ROW — humidity, wind, UV index
+   ===================================================== */
+.stats-row {
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    margin: 10px auto 15px auto;
+    text-align: center;
+    padding: 15px 25px;
+}
+
+.humidity,
+.wind,
+.uv-index {
+    font-size: 12px;
+}
+
+#humidity-stat,
+#wind-stat,
+#uv-index-stat {
+    font-size: 24px;
+    color: var(--navy);
+}
+
+/* =====================================================
+   5-DAY FORECAST
+   ===================================================== */
+#forecast-header {
+    margin-bottom: 6px;
+}
+
+#forecast-column {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forecast-card {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    transition: all 0.2s ease;
+    padding: 12px 20px;
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.forecast-card:hover {
+    background-color: rgba(26, 60, 94, 0.15);
+}
+
+.date {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* Forecast icon — line-height: 1 keeps emoji vertically aligned with
+   the date and temperature text in the same row */
+.weather-icon {
+    font-size: 32px;
+    line-height: 1;
+    display: inline-block;
+}
+
+.temp-high {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.temp-low {
+    font-size: 12px;
+    font-weight: 400;
+    color: #696969;
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   ===================================================== */
+@media (max-width: 480px) {
+    /* Stack the stats row vertically on narrow screens */
+    .stats-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

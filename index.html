@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Weather App</title>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Top navigation bar with app title -->
+        <header>
+            <h1>Weather App</h1>
+        </header>
+
+        <main>
+
+            <!-- Search bar: city input + search button -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search city...">
+                <button id="search-btn">Search</button>
+            </div>
+
+            <!-- Quick-access buttons for the last 5 searched cities (populated by JS) -->
+            <div id="search-history"></div>
+
+            <!-- Error message, shown only when a city search fails -->
+            <p id="error-message"></p>
+
+            <!-- Hero section: current weather for the searched (or detected) city -->
+            <section class="display-card">
+                <button id="unit-toggle">Toggle Unit</button>
+                <p id="loading-message">Loading...</p>
+                <p id="hero-icon"></p>
+                <h2 id="city-name"></h2>
+                <h3 id="city-temperature"></h3>
+                <p id="description"></p>
+            </section>
+
+            <!-- Stats row: humidity, wind speed, and UV index -->
+            <section class="stats-row">
+                <div class="humidity">
+                    <h4>Humidity</h4>
+                    <h5 id="humidity-stat">78%</h5>
+                </div>
+                <div class="wind">
+                    <h4>Wind</h4>
+                    <h5 id="wind-stat">14km/h</h5>
+                </div>
+                <div class="uv-index">
+                    <h4>UV Index</h4>
+                    <h5 id="uv-index-stat">High</h5>
+                </div>
+            </section>
+
+            <!-- 5-day forecast: each .forecast-card is filled in by displayForecast() in script.js -->
+            <section class="daily-forecast">
+                <h2 id="forecast-header">5-DAY FORECAST</h2>
+                <div id="forecast-column">
+                    <div class="forecast-card">
+                        <p class="date"></p>
+                        <p class="weather-icon"></p>
+                        <div class="temp-group">
+                            <p class="temp-high"></p>
+                            <p class="temp-low"></p>
+                        </div>
+                    </div>
+                    <div class="forecast-card">
+                        <p class="date"></p>
+                        <p class="weather-icon"></p>
+                        <div class="temp-group">
+                            <p class="temp-high"></p>
+                            <p class="temp-low"></p>
+                        </div>
+                    </div>
+                    <div class="forecast-card">
+                        <p class="date"></p>
+                        <p class="weather-icon"></p>
+                        <div class="temp-group">
+                            <p class="temp-high"></p>
+                            <p class="temp-low"></p>
+                        </div>
+                    </div>
+                    <div class="forecast-card">
+                        <p class="date"></p>
+                        <p class="weather-icon"></p>
+                        <div class="temp-group">
+                            <p class="temp-high"></p>
+                            <p class="temp-low"></p>
+                        </div>
+                    </div>
+                    <div class="forecast-card">
+                        <p class="date"></p>
+                        <p class="weather-icon"></p>
+                        <div class="temp-group">
+                            <p class="temp-high"></p>
+                            <p class="temp-low"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
