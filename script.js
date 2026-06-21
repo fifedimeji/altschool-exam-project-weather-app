@@ -94,36 +94,54 @@ async function getWeather(lat, lon) {
 }
 
 // =====================================================
-// WEATHER CODE TRANSLATION
+// WEATHER CODE  AND UV INDEX TRANSLATION
 // =====================================================
 
 // Maps a WMO weather code to a readable description and matching icon
 function getWeatherDescription(code) {
     if (code === 0) {
-        return { description: "Clear sky", icon: "☀️" };
+        return { description: "Clear sky", icon: "☀️", animationClass: "icon-spin" };
     }
     if (code === 1 || code === 2 || code === 3) {
-        return { description: "Partly cloudy", icon: "⛅" };
+        return { description: "Partly cloudy", icon: "⛅", animationClass: "icon-drift" };
     }
     if (code === 45 || code === 48) {
-        return { description: "Foggy", icon: "🌫️" };
+        return { description: "Foggy", icon: "🌫️", animationClass: "icon-drift" };
     }
     if (code === 51 || code === 53 || code === 55) {
-        return { description: "Drizzle", icon: "🌦️" };
+        return { description: "Drizzle", icon: "🌦️", animationClass: "icon-bounce" };
     }
     if (code === 61 || code === 63 || code === 65) {
-        return { description: "Rain", icon: "🌧️" };
+        return { description: "Rain", icon: "🌧️", animationClass: "icon-bounce" };
     }
     if (code === 71 || code === 73 || code === 75) {
-        return { description: "Snow", icon: "❄️" };
+        return { description: "Snow", icon: "❄️", animationClass: "icon-fall" };
     }
     if (code === 80 || code === 81 || code === 82) {
-        return { description: "Rain showers", icon: "🌦️" };
+        return { description: "Rain showers", icon: "🌦️", animationClass: "icon-bounce" };
     }
     if (code === 95) {
-        return { description: "Thunderstorm", icon: "⛈️" };
+        return { description: "Thunderstorm", icon: "⛈️", animationClass: "icon-shake" };
     }
-    return { description: "Unknown", icon: "❔" };
+    return { description: "Unknown", icon: "❔", animationClass: "" };
+}
+
+
+// Converts a numeric UV index into a standard category label
+function getUVCategory(value) {
+    if (value <= 2) {
+        return "Low";
+    }
+    if (value <= 5) {
+        return "Moderate";
+    }
+    if (value <= 7) {
+        return "High";
+    }
+    if (value <= 10) {
+        return "Very High";
+    }
+    return "Extreme";
 }
 
 // =====================================================
@@ -135,6 +153,13 @@ function displayCurrentWeather(data, cityNameValue, country) {
     const weather = getWeatherDescription(data.current.weather_code);
 
     heroIcon.textContent = weather.icon;
+
+    // Reset any previously applied animation class, then apply the current one
+    heroIcon.className = "";
+    if (weather.animationClass) {
+        heroIcon.classList.add(weather.animationClass);
+    }
+
     cityName.textContent = `${cityNameValue}, ${country}`;
 
     // Convert to Fahrenheit if the user has toggled units
@@ -147,7 +172,7 @@ function displayCurrentWeather(data, cityNameValue, country) {
     description.textContent = weather.description;
     humidityStat.textContent = `${data.current.relative_humidity_2m}%`;
     windStat.textContent = `${Math.round(data.current.wind_speed_10m)} km/h`;
-    uvIndexStat.textContent = data.current.uv_index;
+    uvIndexStat.textContent = getUVCategory(data.current.uv_index);
 }
 
 // Renders the 5-day forecast into each forecast card
